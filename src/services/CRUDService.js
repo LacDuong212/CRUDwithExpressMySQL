@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import db from '../models/user';
+import db from '../models/index';
 import { where } from 'sequelize';
 import { raw } from 'body-parser';
 const salt = bcrypt.genSaltSync(10);
@@ -27,10 +27,8 @@ let createNewUser = async (data) => {
 let hashUserPassword = (password) => {
     return new Promise(async (resolve, reject) => {
         try {
-            let users = db.User.findAll({
-                raw: true,
-            })
-            resolve(users);;
+            let hashPassword = await bcrypt.hashSync("B4c0/\/", salt);
+            resolve(hashPassword);
         } catch (e) {
             reject(e)
         }

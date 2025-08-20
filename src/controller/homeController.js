@@ -1,4 +1,4 @@
-import db from '../models/user';
+import db from '../models/index';
 import CRUDService from '../services/CRUDService';
 
 let getHomePage = async (req, res) => {
